@@ -4,7 +4,7 @@ FROM python:3.11-slim
 WORKDIR /code
 
 COPY backend/requirements.txt ./requirements.txt
-RUN --mount=type=cache,target=/root/.cache/pip \
+RUN --mount=type=cache,id=nexus-pip-cache,target=/root/.cache/pip \
     python -m pip install --default-timeout=300 --retries=10 -r requirements.txt
 
 COPY backend ./backend
