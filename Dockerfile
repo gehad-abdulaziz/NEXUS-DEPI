@@ -4,8 +4,7 @@ FROM python:3.11-slim
 WORKDIR /code
 
 COPY backend/requirements.txt ./requirements.txt
-RUN --mount=type=cache,id=cacheKey-pip,target=/root/.cache/pip \
-    python -m pip install --default-timeout=300 --retries=10 -r requirements.txt
+RUN python -m pip install --default-timeout=300 --retries=10 -r requirements.txt
 
 COPY backend ./backend
 COPY frontend ./backend/frontend
